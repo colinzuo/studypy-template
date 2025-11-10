@@ -1,0 +1,19 @@
+services:
+    studypy:
+        image: $REGISTRY_HUB/studypy:20251031
+        deploy:
+            resources:
+                reservations:
+                    devices:
+                        - driver: nvidia
+                          count: all
+                          capabilities: [gpu, utility]
+        environment:
+            ENABLE_DEBUG: "true"
+            VLLM_WORKER_MULTIPROC_METHOD: "spawn"
+        volumes:
+            - /home/ubuntu/studypy-work/configs:/app/configs
+            - /home/ubuntu/studypy-work/proj-data:/app/proj-data
+            - /home/ubuntu/studypy-work/root:/root
+        network_mode: host
+        restart: always

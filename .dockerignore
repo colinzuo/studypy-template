@@ -1,0 +1,10 @@
+.mypy_cache
+.pytest_cache
+.venv
+.vscode
+build_docker
+docs
+proj-data
+proj-data-test
+.editorconfig
+.gitignore
